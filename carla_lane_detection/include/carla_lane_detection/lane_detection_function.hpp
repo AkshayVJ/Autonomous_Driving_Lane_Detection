@@ -36,4 +36,6 @@ void detect_lines();
 
 };
 
+extern Lane_Detection ld;
+
 #endif

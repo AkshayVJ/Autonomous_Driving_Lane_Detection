@@ -13,6 +13,10 @@ find_package(cv_bridge REQUIRED)
 find_package(image_transport REQUIRED)
 find_package(OpenCV REQUIRED)
 
+# include directory for headerfiles
+include_directories(include)
+
+
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   # the following line skips the linter which checks for copyrights
@@ -24,5 +28,17 @@ if(BUILD_TESTING)
   set(ament_cmake_cpplint_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()
 endif()
+
+add_executable(lane_detection_node  src/nodes/lane_detection_node.cpp src/algorithms/lane_detection_function.cpp)
+
+ament_target_dependencies(lane_detection_node rclcpp std_msgs sensor_msgs cv_bridge image_transport OpenCV)
+
+install(TARGETS
+   lane_detection_node 
+   DESTINATION lib/${PROJECT_NAME}
+ )
+ install(DIRECTORY include/
+        DESTINATION include/
+ ) 
 
 ament_package()
